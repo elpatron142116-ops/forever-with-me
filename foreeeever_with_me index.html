@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever With Me 💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-width: 500px;
+}
+h1 {
+    color: #e63946;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+button:hover { transform: scale(1.05); }
+.yes { background: #ffb703; }
+.bigyes { background: #ff006e; color: white; }
+.future { background: #8338ec; color: white; }
+.no { background: #adb5bd; position: relative; }
+.green { background: #2ecc71 !important; color: white; }
+.message { margin-top: 20px; font-size: 18px; color: #d62828; font-weight: bold; }
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    font-size: 22px;
+    color: #e63946;
+    display: none;
+    z-index: 1000;
+}
+.flower, .firework {
+    position: absolute;
+    pointer-events: none;
+    animation: float 3s linear forwards;
+}
+.flower { font-size: 24px; color: white; }
+.firework { font-size: 28px; }
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-300px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>
+    My love 💖<br><br>
+    Will you stay with me forever,<br>
+    laugh with me, hold my hand,<br>
+    and make the sweetest memories together? ✨
+</h1>
+
+<button class="yes" onclick="simpleYes(this)">Yes 💚</button>
+<button class="bigyes" onclick="flowers()">YEEEEEEESSSSSSS 🌸</button>
+<button class="future" onclick="ultimateLove()">Yeees I do my future handsome husband 💍</button>
+<button class="no" id="noBtn">NO ❌</button>
+
+<div class="message" id="message"></div>
+</div>
+
+<div class="popup" id="popup">
+💖 I LOVEE YOU MORE MY BEAUTIFUL FUTURE WIFEEE 💖
+</div>
+
+<!-- Official YouTube Embed (hidden) -->
+<iframe id="music" width="0" height="0"
+    src="https://www.youtube.com/embed/4j4-9oqB6F0?autoplay=1&loop=1&playlist=4j4-9oqB6F0&controls=0&mute=1"
+    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+</iframe>
+
+<script>
+// Music fade-in
+let musicFrame = document.getElementById("music");
+let musicVolume = 0;
+let fadeInterval;
+
+window.addEventListener('load', () => {
+    fadeInterval = setInterval(() => {
+        if (musicVolume < 100) {
+            musicVolume += 5;
+            musicFrame.src = `https://www.youtube.com/embed/4j4-9oqB6F0?autoplay=1&loop=1&playlist=4j4-9oqB6F0&controls=0&volume=${musicVolume}`;
+        } else {
+            clearInterval(fadeInterval);
+        }
+    }, 300);
+});
+
+function simpleYes(btn) { btn.classList.add("green"); }
+function flowers() { for (let i=0;i<30;i++) createEffect("🌸","flower"); }
+function ultimateLove() { for(let i=0;i<40;i++){ createEffect("🌸","flower"); createEffect("🎆","firework"); } document.getElementById("popup").style.display="block"; }
+function noOption() { document.getElementById("message").innerText="There is no NOOO 😈💖 we're stuck together for lifeee babyyy!"; }
+function createEffect(symbol,className){ const el=document.createElement("div"); el.className=className; el.innerText=symbol; el.style.left=Math.random()*window.innerWidth+"px"; el.style.bottom="0px"; document.body.appendChild(el); setTimeout(()=>el.remove(),3000); }
+
+// Make NO button run away
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
